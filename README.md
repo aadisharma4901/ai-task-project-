@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Legal & Startup Assistant
 
-## Getting Started
+A browser-based RAG (Retrieval-Augmented Generation) application for legal research and business consulting, built with Next.js 16, Clerk authentication, Supabase, and PDF.js.
 
-First, run the development server:
+## 🚀 Quick Start
+
+### Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` from template:
 
-## Learn More
+```bash
+cp .env.template .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+Edit `.env.local` with your keys (see below).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📋 Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Dual Role Support**: Lawyer (legal/IPC/Constitution) and Founder (GST/startup/business)
+- **Local RAG Pipeline**: PDF parsing, chunking, and retrieval entirely in-browser
+- **User Authentication**: Clerk OAuth with persistent chat history
+- **Database**: Supabase for chat/message storage
+- **Smart Retrieval**: Section-aware, numeric-aware keyword scoring
+- **Multi-question Support**: Handles compound questions with "and"/"also"
 
-## Deploy on Vercel
+## 🔧 Deployment to Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for complete step-by-step guide.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Quick Deploy
+
+```bash
+# Set up environment variables in Vercel dashboard
+# Or use the deploy script:
+./deploy.sh production
+```
+
+### Required Environment Variables
+
+| Variable | Description | Source |
+|----------|-------------|--------|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk frontend key | [clerk.com](https://clerk.com/dashboard) |
+| `CLERK_SECRET_KEY` | Clerk backend key | [clerk.com](https://clerk.com/dashboard) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | [supabase.com](https://supabase.com/dashboard) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key | [supabase.com](https://supabase.com/dashboard) |
+| `NEXT_PUBLIC_GEMINI_API_KEY` | Google AI API key | [makersuite.google.com](https://makersuite.google.com/app/apikey) |
+
+## 🗄️ Database Setup
+
+Run `supabase_schema.sql` in your Supabase SQL editor.
+
+Tables: `profiles`, `chats`, `messages`  
+RLS (Row Level Security): Enabled
+
+## 📄 PDF Files
+
+Place PDFs in `public/docs/`:
+
+```
+public/docs/lawyer/constitution.pdf
+public/docs/lawyer/ipc.pdf
+public/docs/lawyer/companies_act.pdf
+public/docs/founder/gst.pdf
+public/docs/founder/startup_guide.pdf
+```
+
+## 🏗️ Architecture
+
+```
+Client (Next.js/React)
+  │
+  ├─ Clerk OAuth (Authentication)
+  ├─ Supabase (Chat/Message storage)
+  ├─ PDF.js (Browser PDF parsing)
+  └─ Local RAG (Keyword retrieval + extractive summarization)
+```
+
+## 🎯 How It Works
+
+1. **User signs up** → Selects role (lawyer/founder)
+2. **Profile created** → Role stored in Supabase
+3. **PDFs loaded** → Parsed client-side with PDF.js, chunked, cached in localStorage
+4. **Question asked** → Tokenized, scored against chunks
+5. **Context retrieved** → Top 3 relevant chunks selected
+6. **Answer generated** → Extractive summarization with role-specific framing
+7. **Chat saved** → Stored in Supabase with persistence
+
+## 🔍 RAG Pipeline
+
+- **Chunking**: ~900 chars with 20% overlap
+- **Scoring**: Whole-word keyword matching + numeric/section priority
+- **Stop words**: Filtered (a, an, the, etc.)
+- **Deduplication**: Across chunks and sentences
+
+## 📚 Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Clerk Documentation](https://clerk.com/docs)
+- [Supabase Documentation](https://supabase.com/docs)
+- [PDF.js Documentation](https://mozilla.github.io/pdf.js/)
+
+## 🛡️ Security
+
+- Clerk OAuth for authentication
+- Supabase Row Level Security (RLS)
+- Client-side only PDF parsing
+- No server-side secrets in client bundle
+
+## 📄 License
+
+MIT
