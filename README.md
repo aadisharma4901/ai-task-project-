@@ -1,8 +1,8 @@
-# AI Legal & Startup Assistant
+<!---  # AI Legal & Startup Assistant
 
 A browser-based RAG (Retrieval-Augmented Generation) application for legal research and business consulting, built with Next.js 16, Clerk authentication, Supabase, and PDF.js.
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Local Development
 
@@ -23,7 +23,7 @@ cp .env.template .env.local
 
 Edit `.env.local` with your keys (see below).
 
-## 📋 Features
+##  Features
 
 - **Dual Role Support**: Lawyer (legal/IPC/Constitution) and Founder (GST/startup/business)
 - **Local RAG Pipeline**: PDF parsing, chunking, and retrieval entirely in-browser
@@ -54,14 +54,14 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for complete step-by-step guide.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key | [supabase.com](https://supabase.com/dashboard) |
 | `NEXT_PUBLIC_GEMINI_API_KEY` | Google AI API key | [makersuite.google.com](https://makersuite.google.com/app/apikey) |
 
-## 🗄️ Database Setup
+##  Database Setup
 
 Run `supabase_schema.sql` in your Supabase SQL editor.
 
 Tables: `profiles`, `chats`, `messages`  
 RLS (Row Level Security): Enabled
 
-## 📄 PDF Files
+##  PDF Files
 
 Place PDFs in `public/docs/`:
 
@@ -73,7 +73,7 @@ public/docs/founder/gst.pdf
 public/docs/founder/startup_guide.pdf
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 Client (Next.js/React)
@@ -84,7 +84,7 @@ Client (Next.js/React)
   └─ Local RAG (Keyword retrieval + extractive summarization)
 ```
 
-## 🎯 How It Works
+##  How It Works
 
 1. **User signs up** → Selects role (lawyer/founder)
 2. **Profile created** → Role stored in Supabase
@@ -94,27 +94,28 @@ Client (Next.js/React)
 6. **Answer generated** → Extractive summarization with role-specific framing
 7. **Chat saved** → Stored in Supabase with persistence
 
-## 🔍 RAG Pipeline
+##  RAG Pipeline
 
 - **Chunking**: ~900 chars with 20% overlap
 - **Scoring**: Whole-word keyword matching + numeric/section priority
 - **Stop words**: Filtered (a, an, the, etc.)
 - **Deduplication**: Across chunks and sentences
 
-## 📚 Learn More
+##  Learn More
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Clerk Documentation](https://clerk.com/docs)
 - [Supabase Documentation](https://supabase.com/docs)
 - [PDF.js Documentation](https://mozilla.github.io/pdf.js/)
 
-## 🛡️ Security
+##  Security
 
 - Clerk OAuth for authentication
 - Supabase Row Level Security (RLS)
 - Client-side only PDF parsing
 - No server-side secrets in client bundle
 
-## 📄 License
+##  License
 
 MIT
+--->
